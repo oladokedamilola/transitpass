@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Create an Account - TransitPass{% endblock %}
+
+{% block content %}
+<style>
+  .valid {
+    color: green;
+  }
+  .invalid {
+    color: red;
+  }
+  #id_password2.is-valid {
+    border-color: green !important;
+  }
+  #id_password2.is-invalid {
+    border-color: red !important;
+  }
+
+  /* Collapse animation */
+  .transition-collapse {
+    transition: all 0.3s ease;
+    overflow: hidden;
+    font-size: 0.85rem;
+  }
+
+  .hidden {
+    opacity: 0;
+    max-height: 0;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    visibility: hidden;
+  }
+
+  .visible {
+    opacity: 1;
+    max-height: 500px;
+    visibility: visible;
+  }
+</style>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow rounded-4 p-4">
+        <h3 class="text-center mb-4">Passenger Registration</h3>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+
+          <!-- Username -->
+          <div class="mb-3">
+            <label for="id_username" class="form-label text-start">Username</label>
+            {{ form.username }}
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="id_email" class="form-label text-start">Email</label>
+            {{ form.email }}
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="id_password1" class="form-label text-start">Password</label>
+            <div class="position-relative">
+              {{ form.password1 }}
+              <i class="bi bi-eye-slash toggle-password position-absolute top-50 end-0 translate-middle-y me-3" data-target="id_password1" style="cursor:pointer;"></i>
+            </div>
+            <ul id="password-feedback" class="form-text mt-2 list-unstyled small transition-collapse hidden">
+              <li id="length-check" class="invalid">✖ At least 8 characters</li>
+              <li id="upper-check" class="invalid">✖ Contains an uppercase letter</li>
+              <li id="lower-check" class="invalid">✖ Contains a lowercase letter</li>
+              <li id="digit-check" class="invalid">✖ Contains a number</li>
+              <li id="special-check" class="invalid">✖ Contains a special character (!@#$%^&*)</li>
+              <li id="number-check" class="invalid">✖ Cannot be only numbers</li>
+              <li id="common-check" class="invalid">✖ Not a common password</li>
+              <li id="username-check" class="invalid">✖ Not too similar to username</li>
+            </ul>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="mb-3">
+            <label for="id_password2" class="form-label text-start">Confirm Password</label>
+            <div class="position-relative">
+              {{ form.password2 }}
+              <i class="bi bi-eye-slash toggle-password position-absolute top-50 end-0 translate-middle-y me-3" data-target="id_password2" style="cursor:pointer;"></i>
+            </div>
+            <div id="password-match-text" class="form-text mt-1 small text-muted"></div>
+          </div>
+
+          <button type="submit" class="btn btn-accent w-100 mt-3 d-flex justify-content-center">Register</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Real-Time Password Validation Script -->
+<script>
+const commonPasswords = [
+  "123456", "password", "12345678", "qwerty", "abc123", "letmein",
+  "monkey", "football", "iloveyou", "admin", "welcome", "login"
+];
+
+function isCommonPassword(pw) {
+  return commonPasswords.includes(pw.toLowerCase());
+}
+
+function isSimilar(username, password) {
+  if (!username || !password) return false;
+  const threshold = 0.6;
+  let matches = 0;
+  const len = Math.min(username.length, password.length);
+  for (let i = 0; i < len; i++) {
+    if (username[i] === password[i]) matches++;
+  }
+  return (matches / username.length) >= threshold;
+}
+
+function toggleVisibility(element, show) {
+  if (show) {
+    element.classList.remove("hidden");
+    element.classList.add("visible");
+  } else {
+    element.classList.add("hidden");
+    element.classList.remove("visible");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  // Toggle password visibility
+  document.querySelectorAll(".toggle-password").forEach(icon => {
+    icon.addEventListener("click", function () {
+      const input = document.getElementById(this.dataset.target);
+      input.type = input.type === "password" ? "text" : "password";
+      this.classList.toggle("bi-eye");
+      this.classList.toggle("bi-eye-slash");
+    });
+  });
+
+  const passwordInput = document.getElementById("id_password1");
+  const confirmInput = document.getElementById("id_password2");
+  const usernameInput = document.getElementById("id_username");
+  const matchText = document.getElementById("password-match-text");
+  const feedbackBox = document.getElementById("password-feedback");
+
+  const checks = {
+    "length-check": pw => pw.length >= 8,
+    "upper-check": pw => /[A-Z]/.test(pw),
+    "lower-check": pw => /[a-z]/.test(pw),
+    "digit-check": pw => /[0-9]/.test(pw),
+    "special-check": pw => /[!.@#$%^&*]/.test(pw),
+    "number-check": pw => !/^\d+$/.test(pw),
+    "common-check": pw => !isCommonPassword(pw),
+    "username-check": (pw, uname) => !isSimilar(uname, pw),
+  };
+
+  function updateCheck(id, valid, message) {
+    const el = document.getElementById(id);
+    el.className = valid ? "valid" : "invalid";
+    el.innerHTML = (valid ? "✔" : "✖") + " " + message;
+  }
+
+  function checkPasswordCriteria(password, username) {
+    updateCheck("length-check", checks["length-check"](password), "At least 8 characters");
+    updateCheck("upper-check", checks["upper-check"](password), "Contains an uppercase letter");
+    updateCheck("lower-check", checks["lower-check"](password), "Contains a lowercase letter");
+    updateCheck("digit-check", checks["digit-check"](password), "Contains a number");
+    updateCheck("special-check", checks["special-check"](password), "Contains a special character (!@#$%^&*)");
+    updateCheck("number-check", checks["number-check"](password), "Cannot be only numbers");
+    updateCheck("common-check", checks["common-check"](password), "Not a common password");
+    updateCheck("username-check", checks["username-check"](password, username), "Not too similar to username");
+  }
+
+  function checkPasswordMatch() {
+    const pw1 = passwordInput.value;
+    const pw2 = confirmInput.value;
+
+    if (!pw2) {
+      confirmInput.classList.remove("is-valid", "is-invalid");
+      matchText.textContent = "";
+      return;
+    }
+
+    if (pw1 === pw2) {
+      confirmInput.classList.add("is-valid");
+      confirmInput.classList.remove("is-invalid");
+      matchText.textContent = "✔ Passwords match.";
+      matchText.classList.add("text-success");
+      matchText.classList.remove("text-danger");
+    } else {
+      confirmInput.classList.add("is-invalid");
+      confirmInput.classList.remove("is-valid");
+      matchText.textContent = "✖ Passwords do not match.";
+      matchText.classList.add("text-danger");
+      matchText.classList.remove("text-success");
+    }
+  }
+
+  passwordInput.addEventListener("input", function () {
+    const password = this.value;
+    const username = usernameInput.value.trim().toLowerCase();
+
+    toggleVisibility(feedbackBox, password.length > 0);
+    checkPasswordCriteria(password, username);
+    checkPasswordMatch();
+  });
+
+  confirmInput.addEventListener("input", checkPasswordMatch);
+});
+</script>
+
+
+<!-- Styles -->
+<style>
+  .valid {
+    color: green;
+  }
+  .invalid {
+    color: red;
+  }
+  #id_password2.is-valid {
+    border-color: green !important;
+  }
+  #id_password2.is-invalid {
+    border-color: red !important;
+  }
+</style>
+{% endblock %}
+
+{% block footer %}
+{% endblock footer %}

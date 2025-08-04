@@ -1,0 +1,161 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-2">
+  <h2 class="text-warning mb-3">Passenger Dashboard</h2>
+  <p class="lead">Welcome, {{ full_name }} 👋</p>
+
+<!-- Profile Card -->
+<div class="card shadow rounded-4 p-4 mb-4" style="max-width: 700px; margin: auto;">
+  <div class="row g-3 align-items-center">
+    <!-- Profile Image -->
+    <div class="col-auto">
+      {% if profile_image %}
+        <img src="{{ profile_image.url }}" alt="Profile"
+             class="rounded-circle border border-3"
+             style="width: 130px; height: 130px; object-fit: cover;">
+      {% else %}
+        <img src="{% static 'images/user.jpg' %}" alt="Default Profile"
+             class="rounded-circle border border-3"
+             style="width: 130px; height: 130px; object-fit: cover;">
+      {% endif %}
+    </div>
+
+    <!-- Profile Details -->
+    <div class="col">
+      <h4 class="mb-2">{{ full_name }}</h4>
+      <div class="row row-cols-2 gx-4 gy-1">
+        <div><strong>Username:</strong> {{ username }}</div>
+        <div><strong>Email:</strong> {{ email }}</div>
+        <div><strong>Phone:</strong> {{ phone|default:"N/A" }}</div>
+        <div><strong>Role:</strong> {{ role|title }}</div>
+        <div><strong>DOB:</strong> {{ dob }}</div>
+        <div><strong>Gender:</strong> {{ gender|title }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Quick Actions -->
+  <div class="row mb-4">
+    <div class="col-md-6 mb-3">
+      <a href="{% url 'report_agbero' %}" class="btn btn-danger w-100">
+        🛑 Report Agbero
+      </a>
+    </div>
+    <div class="col-md-6 mb-3">
+      <a href="#" class="btn btn-primary w-100">
+        🗺️ Track Route
+      </a>
+    </div>
+  </div>
+
+<!-- Travel Updates -->
+<div class="mb-5">
+  <h5 class="text-secondary">📢 Travel Tips & Updates</h5>
+
+  <ul class="list-group">
+    {% for update in travel_updates %}
+      <li class="list-group-item bg-light d-flex justify-content-between align-items-center">
+        <span>{{ update.title }}</span>
+        <a href="{% url 'travel_update_detail' update.pk %}" class="btn btn-sm btn-outline-primary">View</a>
+      </li>
+    {% empty %}
+      <li class="list-group-item">No travel updates at the moment.</li>
+    {% endfor %}
+  </ul>
+
+  {% if travel_updates %}
+    <div class="mt-3 text-end">
+      <a href="{% url 'travel_update_list' %}" class="btn btn-sm btn-primary">
+        See All Updates →
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+
+  <!-- Active Transport Passes -->
+  <div class="mb-5">
+    <h5 class="text-success">🎫 Active Transport Passes</h5>
+    <div class="row">
+      {% for pass in active_passes %}
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="card shadow-sm border-success">
+            <div class="card-body">
+              <h6 class="card-title text-capitalize">{{ pass.pass_type }} Pass</h6>
+              <p class="mb-1"><strong>Valid From:</strong> {{ pass.valid_from|date:"M d, Y H:i" }}</p>
+              <p><strong>Valid To:</strong> {{ pass.valid_to|date:"M d, Y H:i" }}</p>
+              {% if pass.qr_code %}
+                <img src="{{ pass.qr_code.url }}" alt="QR Code" class="img-fluid mt-2">
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted">No active passes. <a href="{% url 'purchase_pass' %}">Get one now</a>.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Top Suggested Routes -->
+  <div class="mb-5">
+    <h5 class="text-info">🚍 Top Suggested Routes</h5>
+    <div class="row">
+      {% for route in top_routes %}
+        <div class="col-md-6 col-lg-4 mb-3">
+          <div class="card shadow-sm border-info">
+            <div class="card-body">
+              <h6 class="card-title">{{ route.name }}</h6>
+              <p class="mb-1 text-muted">{{ route.description|truncatewords:12 }}</p>
+              <p><strong>Stops:</strong> {{ route.stops }}</p>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted">No routes available currently.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- My Recent Agbero Reports -->
+  <div class="mb-5">
+    <h5 class="text-danger">📝 My Recent Agbero Reports</h5>
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped table-sm align-middle">
+        <thead class="table-danger">
+          <tr>
+            <th>Description</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Reported At</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for report in my_reports %}
+            <tr>
+              <td>{{ report.description|truncatewords:10 }}</td>
+              <td>{{ report.location }}</td>
+              <td>
+                {% if report.verified %}
+                  <span class="badge bg-success">Resolved</span>
+                {% else %}
+                  <span class="badge bg-warning text-dark">Investigating</span>
+                {% endif %}
+              </td>
+              <td>{{ report.timestamp|date:"M d, Y H:i" }}</td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="4" class="text-center text-muted">You haven't submitted any Agbero reports yet.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Verification Complete{% endblock %}
+{% block content %}
+<div class="container text-center py-5">
+    <img src="{% static 'images/veri.jpg' %}" alt="Success" style="width: 100px;">
+    <h3 class="mt-4 text-success">Identity Verified Successfully!</h3>
+    <p class="lead">Redirecting to your dashboard...</p>
+
+    <script>
+        const role = "{{ role }}";
+        let redirectUrl = "/";
+
+        if (role === "passenger") {
+            redirectUrl = "{% url 'passenger_dashboard' %}";
+        } else if (role === "driver") {
+            redirectUrl = "{% url 'driver_dashboard' %}";
+        } else if (role === "admin") {
+            redirectUrl = "{% url 'admin_dashboard' %}";
+        }
+
+        setTimeout(() => {
+            window.location.href = redirectUrl;
+        }, 3000);
+    </script>
+</div>
+{% endblock %}
+
+{% block footer %}
+
+{% endblock footer %}

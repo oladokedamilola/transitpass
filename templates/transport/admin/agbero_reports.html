@@ -1,0 +1,39 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Agbero Reports{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h4 class="mb-4">All Agbero Reports</h4>
+  <form method="post">
+    {% csrf_token %}
+    <table class="table table-bordered">
+      <thead>
+        <tr><th>User</th><th>Description</th><th>Time</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for report in reports %}
+        <tr>
+          <td>{{ report.reporter.username }}</td>
+          <td>{{ report.description }}</td>
+          <td>{{ report.timestamp|date:"M d, Y H:i" }}</td>
+          <td>
+            {% if report.verified %}
+              <span class="badge bg-success">Verified</span>
+            {% else %}
+              <span class="badge bg-danger">Unverified</span>
+            {% endif %}
+          </td>
+          <td>
+            <input type="hidden" name="report_id" value="{{ report.id }}">
+            {% if report.verified %}
+              <button name="action" value="unverify" class="btn btn-warning btn-sm">Unverify</button>
+            {% else %}
+              <button name="action" value="verify" class="btn btn-success btn-sm">Verify</button>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Purchase Pass{% endblock %}
+{% block content %}
+<div class="container py-4">
+<h4 class="mb-3">Purchase a Transport Pass</h4>
+<p>Your demo wallet balance: <strong>₦{{ request.user.passengerprofile.wallet_balance }}</strong></p>
+  <form method="post" class="card p-4 shadow rounded-4">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary w-100 mt-3" type="submit">Purchase</button>
+  </form>
+</div>
+{% endblock %}

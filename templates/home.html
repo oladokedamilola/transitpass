@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Welcome to TransitPass{% endblock %}
+
+{% block content %}
+<style>
+  .btn-accent {
+    background-color: #f0c040;
+    color: #212529;
+    border: none;
+    transition: 0.3s ease;
+  }
+
+  .btn-accent:hover {
+    background-color: #d9a520;
+    color: #fff;
+  }
+</style>
+
+<!-- Hero Section -->
+<section class="position-relative d-flex align-items-center" style="min-height: 85vh; background: url('{% static 'images/hero.jpeg' %}') center center / cover no-repeat;">
+  <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0, 0, 0, 0.5); z-index: 1;"></div>
+
+  <div class="container text-center py-5 position-relative" style="z-index: 2;">
+    <h1 class="display-3 fw-bold mb-3 text-light">Smarter, Safer, <span class="text-warning">Cashless</span> Commuting</h1>
+    <p class="lead mb-4 text-white-50">Buy transport passes, validate rides, and report unsafe zones — all in one app.</p>
+
+    {% if user.is_authenticated %}
+      {% if user.role == 'admin' %}
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-accent btn-lg">
+          <i class="bi bi-speedometer2 me-1"></i> Go to Admin Dashboard
+        </a>
+      {% elif user.role == 'driver' %}
+        <a href="{% url 'driver_dashboard' %}" class="btn btn-accent btn-lg">
+          <i class="bi bi-steering-wheel me-1"></i> Go to Driver Dashboard
+        </a>
+      {% elif user.role == 'passenger' %}
+        <a href="{% url 'passenger_dashboard' %}" class="btn btn-accent btn-lg">
+          <i class="bi bi-person-walking me-1"></i> Go to Passenger Dashboard
+        </a>
+      {% endif %}
+    {% else %}
+      <a data-bs-toggle="modal" data-bs-target="#registerModal" class="btn btn-accent btn-lg me-3">
+        <i class="bi bi-person-plus me-1"></i> Get Started
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5 bg-white">
+  <div class="container text-center">
+    <h2 class="mb-5">How It Works</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <i class="bi bi-ticket-perforated display-4 text-primary"></i>
+        <h5 class="mt-3">Buy Your Pass</h5>
+        <p>Purchase single or multi-trip transport passes using your phone.</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-upc-scan display-4 text-primary"></i>
+        <h5 class="mt-3">Scan to Ride</h5>
+        <p>Drivers scan your QR code to verify your ride without physical cash.</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-flag display-4 text-primary"></i>
+        <h5 class="mt-3">Report Unsafe Zones</h5>
+        <p>Spot an agbero or unsafe area? Alert others and the authorities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features / Benefits -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="mb-5">Why Use TransitPass?</h2>
+    <div class="row g-4">
+      {% for feature in features %}
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <i class="bi bi-{{ feature.icon }} display-5 text-primary"></i>
+            <h6 class="mt-3">{{ feature.title }}</h6>
+            <p class="small">{{ feature.desc }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Danger Zone Heatmap -->
+<section class="py-5 bg-white text-center">
+  <div class="container">
+    <h2 class="mb-4">Real-Time Danger Zone Map</h2>
+    <div id="map" class="rounded shadow-sm mb-3" style="height: 400px;"></div>
+  </div>
+</section>
+
+<!-- Leaflet map & heat plugin -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+<script>
+  const map = L.map('map').setView([6.5244, 3.3792], 11); // Centered on Lagos
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  fetch("{% url 'agbero_map_data' %}")
+    .then(res => res.json())
+    .then(data => {
+      const heatPoints = data.map(loc => [loc.lat, loc.lng]);
+      if (heatPoints.length > 0) {
+        L.heatLayer(heatPoints, {
+          radius: 25,
+          blur: 15,
+          maxZoom: 17,
+        }).addTo(map);
+      }
+    });
+</script>
+
+
+<!-- CTA -->
+<section class="py-5 text-white text-center" style="background-color: #83C5BE;">
+  <div class="container">
+    <h2 class="mb-3">Join Thousands of Smart Commuters Today</h2>
+    <p class="lead mb-4">Get started with TransitPass and ride with confidence.</p>
+    {% if user.is_authenticated %}
+      {% if user.role == 'admin' %}
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-accent btn-lg me-3">
+          <i class="bi bi-speedometer2 me-1"></i> Admin Dashboard
+        </a>
+      {% elif user.role == 'driver' %}
+        <a href="{% url 'driver_dashboard' %}" class="btn btn-accent btn-lg me-3">
+          <i class="bi bi-steering-wheel me-1"></i> Driver Dashboard
+        </a>
+      {% elif user.role == 'passenger' %}
+        <a href="{% url 'passenger_dashboard' %}" class="btn btn-accent btn-lg me-3">
+          <i class="bi bi-person-walking me-1"></i> Passenger Dashboard
+        </a>
+      {% endif %}
+    {% else %}
+      <a class="btn btn-accent btn-lg me-3" data-bs-toggle="modal" data-bs-target="#registerModal">
+        <i class="bi bi-person-plus-fill"></i> Get Started
+      </a>
+      <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
+        <i class="bi bi-box-arrow-in-right"></i> Login
+      </a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

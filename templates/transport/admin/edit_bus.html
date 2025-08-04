@@ -1,0 +1,30 @@
+{% extends "dashboard_base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h4 class="mb-4">Edit Bus</h4>
+  <form method="post" class="card p-4 shadow-sm">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label>Plate Number</label>
+      <input type="text" name="plate_number" class="form-control" value="{{ bus.plate_number }}" required>
+    </div>
+    <div class="mb-3">
+      <label>Route</label>
+      <select name="route" class="form-select" required>
+        {% for route in routes %}
+          <option value="{{ route.id }}" {% if route == bus.route %}selected{% endif %}>{{ route.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label>Driver</label>
+      <select name="driver" class="form-select" required>
+        {% for driver in drivers %}
+          <option value="{{ driver.id }}" {% if driver == bus.driver %}selected{% endif %}>{{ driver.username }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Update Bus</button>
+  </form>
+</div>
+{% endblock %}

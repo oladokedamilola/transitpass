@@ -1,0 +1,81 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Manage Routes{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h4 class="mb-3">All Routes</h4>
+
+  <!-- Add New Route Form -->
+  <form method="post" class="card p-4 shadow mb-4">
+    {% csrf_token %}
+    <h5 class="mb-3">Add New Route</h5>
+    <input type="text" name="name" class="form-control mb-2" placeholder="Route Name" required>
+    <textarea name="description" class="form-control mb-2" placeholder="Description (optional)"></textarea>
+    <textarea name="stops" class="form-control mb-2" placeholder="Stops (comma separated)" required></textarea>
+    <button class="btn btn-primary w-100">Add Route</button>
+  </form>
+
+  {% if routes %}
+  <table class="table table-bordered align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Stops</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for route in routes %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ route.name }}</td>
+        <td>{{ route.stops }}</td>
+        <td class="d-flex gap-2">
+          <button 
+            type="button" 
+            class="btn btn-sm btn-outline-primary" 
+            data-bs-toggle="modal" 
+            data-bs-target="#editRouteModal-{{ route.id }}">
+            Update
+          </button>
+          <a href="{% url 'delete_route' route.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Modals for Updating Routes -->
+  {% for route in routes %}
+  <div class="modal fade" id="editRouteModal-{{ route.id }}" tabindex="-1" aria-labelledby="editRouteModalLabel-{{ route.id }}" aria-hidden="true">
+    <div class="modal-dialog">
+      <form method="post" class="modal-content bg-white rounded-3 shadow" action="{% url 'update_route' route.id %}">
+        {% csrf_token %}
+        <div class="modal-header">
+          <h5 class="modal-title" id="editRouteModalLabel-{{ route.id }}">Edit Route</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="routeName-{{ route.id }}" class="form-label">Route Name</label>
+            <input type="text" name="name" id="routeName-{{ route.id }}" class="form-control" value="{{ route.name }}" required>
+          </div>
+          <div class="mb-3">
+            <label for="routeStops-{{ route.id }}" class="form-label">Stops (comma separated)</label>
+            <input type="text" name="stops" id="routeStops-{{ route.id }}" class="form-control" value="{{ route.stops }}" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary w-100">Update Route</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+
+  {% else %}
+    <div class="alert alert-info text-center">No routes have been added yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

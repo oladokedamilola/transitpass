@@ -1,0 +1,92 @@
+[
+  {
+    "id_number": "12345678901",
+    "id_type": "nin",
+    "first_name": "Chinedu",
+    "last_name": "Okafor",
+    "middle_name": "Emeka",
+    "gender": "Male",
+    "date_of_birth": "1990-06-15"
+  },
+  {
+    "id_number": "23456789012",
+    "id_type": "nin",
+    "first_name": "Amina",
+    "last_name": "Suleiman",
+    "middle_name": "Zainab",
+    "gender": "Female",
+    "date_of_birth": "1995-02-28"
+  },
+  {
+    "id_number": "34567890123",
+    "id_type": "nin",
+    "first_name": "Tunde",
+    "last_name": "Bakare",
+    "middle_name": "",
+    "gender": "Male",
+    "date_of_birth": "1988-11-03"
+  },
+  {
+    "id_number": "45678901234",
+    "id_type": "nin",
+    "first_name": "Ngozi",
+    "last_name": "Umeh",
+    "middle_name": "Chisom",
+    "gender": "Female",
+    "date_of_birth": "1992-07-22"
+  },
+  {
+    "id_number": "56789012345",
+    "id_type": "nin",
+    "first_name": "Ibrahim",
+    "last_name": "Aliyu",
+    "middle_name": "Mustapha",
+    "gender": "Male",
+    "date_of_birth": "1985-01-19"
+  },
+  {
+    "id_number": "67890123456",
+    "id_type": "bvn",
+    "first_name": "Blessing",
+    "last_name": "Edet",
+    "middle_name": "Ini",
+    "gender": "Female",
+    "date_of_birth": "1997-12-09"
+  },
+  {
+    "id_number": "78901234567",
+    "id_type": "bvn",
+    "first_name": "Yakubu",
+    "last_name": "Danladi",
+    "middle_name": "",
+    "gender": "Male",
+    "date_of_birth": "1989-03-01"
+  },
+  {
+    "id_number": "89012345678",
+    "id_type": "bvn",
+    "first_name": "Linda",
+    "last_name": "Okon",
+    "middle_name": "Nsikan",
+    "gender": "Female",
+    "date_of_birth": "1994-08-27"
+  },
+  {
+    "id_number": "90123456789",
+    "id_type": "bvn",
+    "first_name": "Peter",
+    "last_name": "Ojo",
+    "middle_name": "Kolade",
+    "gender": "Male",
+    "date_of_birth": "1987-05-11"
+  },
+  {
+    "id_number": "01234567890",
+    "id_type": "bvn",
+    "first_name": "Halima",
+    "last_name": "Mohammed",
+    "middle_name": "",
+    "gender": "Female",
+    "date_of_birth": "1996-10-04"
+  }
+]

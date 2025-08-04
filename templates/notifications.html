@@ -1,0 +1,21 @@
+{% extends 'dashboard_base.html' %}
+{% block content %}
+<h3>My Notifications</h3>
+
+<ul class="list-group">
+  {% for notif in notifications %}
+    <li class="list-group-item {% if not notif.is_read %}list-group-item-warning{% endif %}">
+      {% if notif.report %}
+        <a href="{% url 'report_detail_map' notif.report.id %}">
+          {{ notif.message }}
+        </a>
+      {% else %}
+        {{ notif.message }}
+      {% endif %}
+      <br><small class="text-muted">{{ notif.created_at }}</small>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No notifications.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

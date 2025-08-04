@@ -1,0 +1,85 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Validate Transport Pass{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h4 class="mb-3">Validate a Passenger's Pass</h4>
+
+  <!-- Action Buttons -->
+  <div class="d-flex gap-2 mb-3">
+    <button class="btn btn-outline-primary" type="button" onclick="toggleScanner()">📷 Scan QR Code</button>
+    <button class="btn btn-outline-secondary" type="button" onclick="toggleManual()">⌨️ Manual Entry</button>
+  </div>
+
+  <!-- QR Scanner -->
+  <div id="scanner-box" class="mb-4 d-none">
+    <video id="preview" class="w-100 rounded-4 border border-primary" style="max-height: 400px;"></video>
+  </div>
+
+  <!-- Manual Entry Form -->
+  <form method="post" id="manualForm" class="card p-4 shadow rounded-4 mb-4 border-primary">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="pass_id" class="form-label">Enter Pass ID</label>
+      <input type="text" name="pass_id" id="pass_id" class="form-control" required placeholder="e.g., 5F2D8B9AC4E1">
+    </div>
+    <button class="btn btn-primary w-100" type="submit">Validate</button>
+  </form>
+
+  <!-- Result Section -->
+  {% if result %}
+    <div class="alert {% if is_valid %}alert-success{% else %}alert-danger{% endif %} rounded-4 shadow-sm">
+      <strong>{{ result }}</strong>
+
+      {% if pass_obj %}
+        <div class="mt-2">
+          <span class="d-block">👤 Passenger: <strong>{{ pass_obj.user.username }}</strong></span>
+          <span class="d-block">🎫 Pass Type: {{ pass_obj.pass_type|title }}</span>
+          <span class="d-block">🕓 Valid From: {{ pass_obj.valid_from|date:"M d, Y H:i" }}</span>
+          <span class="d-block">🕛 Valid To: {{ pass_obj.valid_to|date:"M d, Y H:i" }}</span>
+
+          {% if not pass_obj.is_paid %}
+            <span class="badge bg-danger mt-2">Unpaid Pass</span>
+          {% elif pass_obj.valid_to < now %}
+            <span class="badge bg-warning text-dark mt-2">Expired Pass</span>
+          {% else %}
+            <span class="badge bg-success mt-2">Valid</span>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+
+<!-- Instascan QR Scanner -->
+<script src="https://rawgit.com/schmich/instascan-builds/master/instascan.min.js"></script>
+<script>
+  function toggleScanner() {
+    const scannerBox = document.getElementById('scanner-box');
+    scannerBox.classList.toggle('d-none');
+
+    if (!scannerBox.classList.contains('d-none')) {
+      let scanner = new Instascan.Scanner({ video: document.getElementById('preview') });
+      scanner.addListener('scan', function (content) {
+        document.getElementById('pass_id').value = content;
+        document.getElementById('manualForm').submit();
+      });
+
+      Instascan.Camera.getCameras().then(function (cameras) {
+        if (cameras.length > 0) {
+          scanner.start(cameras[0]);
+        } else {
+          alert('No cameras found.');
+        }
+      }).catch(function (e) {
+        console.error(e);
+        alert('Camera access failed.');
+      });
+    }
+  }
+
+  function toggleManual() {
+    document.getElementById('manualForm').classList.toggle('d-none');
+  }
+</script>
+{% endblock %}

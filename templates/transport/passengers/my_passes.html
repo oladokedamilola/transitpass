@@ -1,0 +1,38 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}My Passes{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h4 class="mb-4">My Transport Passes</h4>
+  {% if passes %}
+    <div class="row">
+      {% for pass in passes %}
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="card shadow-sm rounded-4">
+            <div class="card-body">
+              <h5 class="card-title text-capitalize">{{ pass.pass_type }} Pass</h5>
+              
+              <!-- ✅ Added Pass ID -->
+              <p><strong>Pass ID:</strong> {{ pass.pass_id }}</p>
+              
+              <p><strong>Valid From:</strong> {{ pass.valid_from|date:"M d, Y H:i" }}</p>
+              <p><strong>Valid To:</strong> {{ pass.valid_to|date:"M d, Y H:i" }}</p>
+              <p><strong>Status:</strong> 
+                {% if pass.is_paid %}
+                  <span class="badge bg-success">Paid</span>
+                {% else %}
+                  <span class="badge bg-danger">Unpaid</span>
+                {% endif %}
+              </p>
+              {% if pass.qr_code %}
+                <img src="{{ pass.qr_code.url }}" class="img-fluid mt-2" alt="QR Code">
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info">No passes purchased yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

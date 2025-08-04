@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Verify Identity{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h3>Identity Verification Required</h3>
+        <p>Please verify your identity to access your dashboard.</p>
+    </div>
+    
+    <form method="post" id="identityForm" class="card p-4 mx-auto shadow" style="max-width: 400px;">
+        {% csrf_token %}
+        <div class="mb-3 text-start">
+            <label for="{{ form.id_type.id_for_label }}" class="form-label">ID Type</label>
+            {{ form.id_type }}
+        </div>
+        <div class="mb-3 text-start">
+            <label for="{{ form.id_number.id_for_label }}" class="form-label">ID Number</label>
+            {{ form.id_number }}
+        </div>
+        <button type="submit" class="btn btn-accent w-100 mt-3 d-flex justify-content-center">Verify</button>
+    </form>
+</div>
+
+<!-- Spinner Modal -->
+<div class="modal fade" id="spinnerModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-transparent border-0 shadow-none">
+      <div class="modal-body d-flex justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('identityForm').addEventListener('submit', function () {
+    const spinnerModal = new bootstrap.Modal(document.getElementById('spinnerModal'));
+    spinnerModal.show();
+  });
+</script>
+{% endblock %}
+
+
+{% block footer %}
+
+{% endblock footer %}

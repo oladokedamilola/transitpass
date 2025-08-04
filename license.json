@@ -1,0 +1,57 @@
+[
+  {
+    "license_number": "DLN-00012345",
+    "status": "active",
+    "first_name": "Chinedu",
+    "last_name": "Okafor",
+    "middle_name": "Emeka",
+    "gender": "Male",
+    "date_of_birth": "1990-06-15",
+    "phone_number": "08031234567",
+    "address": "12 Allen Avenue, Ikeja, Lagos"
+  },
+  {
+    "license_number": "DLN-00023456",
+    "status": "inactive",
+    "first_name": "Amina",
+    "last_name": "Suleiman",
+    "middle_name": "Zainab",
+    "gender": "Female",
+    "date_of_birth": "1995-02-28",
+    "phone_number": "08144556677",
+    "address": "45 Wuse Zone 6, Abuja"
+  },
+  {
+    "license_number": "DLN-00034567",
+    "status": "active",
+    "first_name": "Ngozi",
+    "last_name": "Umeh",
+    "middle_name": "Chisom",
+    "gender": "Female",
+    "date_of_birth": "1992-07-22",
+    "phone_number": "08099887766",
+    "address": "21 Abak Road, Uyo, Akwa Ibom"
+  },
+  {
+    "license_number": "DLN-00045678",
+    "status": "active",
+    "first_name": "Ibrahim",
+    "last_name": "Aliyu",
+    "middle_name": "Mustapha",
+    "gender": "Male",
+    "date_of_birth": "1985-01-19",
+    "phone_number": "07022334455",
+    "address": "No. 8 Zaria Road, Kano"
+  },
+  {
+    "license_number": "DLN-00056789",
+    "status": "inactive",
+    "first_name": "Peter",
+    "last_name": "Ojo",
+    "middle_name": "Kolade",
+    "gender": "Male",
+    "date_of_birth": "1987-05-11",
+    "phone_number": "09012345678",
+    "address": "34 Bodija Estate, Ibadan"
+  }
+]

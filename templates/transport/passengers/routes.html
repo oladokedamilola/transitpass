@@ -1,0 +1,29 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Transport Routes{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h4 class="mb-4">Available Routes</h4>
+  {% if routes %}
+    <div class="row">
+      {% for route in routes %}
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="card shadow rounded-4">
+            <div class="card-body">
+              <h5 class="card-title">{{ route.name }}</h5>
+              <p>{{ route.description|default:"No description." }}</p>
+              <p><strong>Stops:</strong></p>
+              <ul>
+                {% for stop in route.stop_list %}
+                  <li>{{ stop.strip }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-warning">No routes available at the moment.</div>
+  {% endif %}
+</div>
+{% endblock %}

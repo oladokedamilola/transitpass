@@ -1,0 +1,68 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Report Agbero{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="card shadow rounded-4 p-4">
+    <h4 class="mb-4 text-danger">Report Agbero Incident</h4>
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label for="id_reason" class="form-label">Reason for Reporting</label>
+        <select name="reason" class="form-select" id="id_reason">
+          {% for value, label in form.fields.reason.choices %}
+            <option value="{{ value }}" {% if form.data.reason == value %}selected{% endif %}>
+              {{ label }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div id="other-description-container" class="mb-3 d-none">
+        <label for="id_other_description" class="form-label">Describe the Incident</label>
+        <textarea name="other_description" id="id_other_description" rows="3" maxlength="200" class="form-control">{{ form.data.other_description }}</textarea>
+        <div class="form-text">Max 200 characters</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="id_location" class="form-label">Incident Location</label>
+        <input type="text" name="location" id="id_location" class="form-control" value="{{ form.data.location }}">
+        <div class="form-text">e.g., Oshodi, Lagos</div>
+      </div>
+
+      {% if form.errors %}
+        <div class="alert alert-danger">
+          <ul class="mb-0">
+            {% for field, errors in form.errors.items %}
+              {% for error in errors %}
+                <li><strong>{{ field|capfirst }}:</strong> {{ error }}</li>
+              {% endfor %}
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <button type="submit" class="btn btn-danger w-100 mt-2">Submit Report</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const reasonField = document.getElementById('id_reason');
+  const otherDescContainer = document.getElementById('other-description-container');
+
+  function toggleOtherDescription() {
+    if (reasonField.value === 'other') {
+      otherDescContainer.classList.remove('d-none');
+    } else {
+      otherDescContainer.classList.add('d-none');
+    }
+  }
+
+  reasonField.addEventListener('change', toggleOtherDescription);
+  document.addEventListener('DOMContentLoaded', toggleOtherDescription);
+</script>
+{% endblock %}
+
+

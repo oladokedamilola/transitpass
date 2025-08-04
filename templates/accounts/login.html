@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Login - TransitPass{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow rounded-4 p-4">
+          <h3 class="mb-4 text-center">Login to Your Account</h3>
+        <form method="post" novalidate>
+          {% csrf_token %}
+              {% if form.non_field_errors %}
+                <div class="text-danger mb-3">
+                  {{ form.non_field_errors }}
+                </div>
+              {% endif %}
+
+          <div class="mb-3">
+            <label for="id_username" class="form-label">Username</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+          </div>
+            <div class="mb-3">
+            <label for="id_password" class="form-label">Password</label>
+            <div class="position-relative">
+                {{ form.password }}
+                <i class="bi bi-eye-slash toggle-password position-absolute top-50 end-0 translate-middle-y me-3" data-target="id_password" style="cursor: pointer;"></i>
+            </div>
+            {{ form.password.errors }}
+            </div>
+            <button type="submit" class="btn btn-accent w-100 mt-3 d-flex justify-content-center">Login</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <small>
+            Don't have an account? 
+            <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" class="text-primary text-decoration-underline" style="cursor: pointer;">
+                Register here
+            </a>
+            </small>        
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Password Toggle Script -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".toggle-password").forEach(icon => {
+      icon.addEventListener("click", function () {
+        const input = document.getElementById(this.dataset.target);
+        if (input.type === "password") {
+          input.type = "text";
+          this.classList.remove("bi-eye-slash");
+          this.classList.add("bi-eye");
+        } else {
+          input.type = "password";
+          this.classList.remove("bi-eye");
+          this.classList.add("bi-eye-slash");
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}
+
+
+
+{% block footer %}
+
+{% endblock footer %}

@@ -1,0 +1,42 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Assigned Route{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h4 class="mb-4">My Assigned Route</h4>
+
+  {% if bus and bus.route %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <div class="col">
+        <div class="card h-100 shadow rounded-4 text-center p-3">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="card-title">{{ bus.route.name }}</h5>
+              <p class="card-text small text-muted">
+                {{ bus.route.description|default:"No description provided." }}
+              </p>
+            </div>
+
+            <div class="mt-3">
+              <h6 class="mb-2">Stops:</h6>
+              {% if bus.route.stops_list %}
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  {% for stop in bus.route.stops_list %}
+                    <span class="badge bg-primary px-3 py-2 rounded-pill">{{ stop }}</span>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <p class="text-muted fst-italic">No stops defined.</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="alert alert-warning rounded-4 shadow-sm">
+      No route has been assigned to you yet.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

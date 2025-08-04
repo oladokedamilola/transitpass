@@ -1,0 +1,12 @@
+{% extends 'dashboard_base.html' %}
+{% block content %}
+<div class="container mt-4" style="max-width: 700px;">
+  <h3>Edit Travel Update</h3>
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Save Changes</button>
+    <a href="{% url 'travel_update_detail' update.pk %}" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+</div>
+{% endblock %}

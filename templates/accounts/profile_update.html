@@ -1,0 +1,106 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Update Profile{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="card shadow rounded-4 p-4">
+    <h4 class="mb-3">Update Your Profile</h4>
+    <form id="profile-form" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="id_username" class="form-label">Username</label>
+          <input type="text" name="username" id="id_username" class="form-control" value="{{ user_form.username.value|default:'' }}">
+          {% if user_form.username.errors %}
+            <div class="text-danger small">{{ user_form.username.errors.0 }}</div>
+          {% endif %}
+        </div>
+        <div class="col-md-6">
+          <label for="id_email" class="form-label">Email</label>
+          <input type="email" name="email" id="id_email" class="form-control" value="{{ user_form.email.value|default:'' }}">
+          {% if user_form.email.errors %}
+            <div class="text-danger small">{{ user_form.email.errors.0 }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if profile_form %}
+      <div class="mb-3">
+        <label for="id_phone" class="form-label">Phone</label>
+        <input type="text" name="phone" id="id_phone" class="form-control" value="{{ profile_form.phone.value|default:'' }}">
+        {% if profile_form.phone.errors %}
+          <div class="text-danger small">{{ profile_form.phone.errors.0 }}</div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <div class="mb-3">
+        <label for="id_profile_image" class="form-label">Profile Image</label>
+        <input type="file" name="profile_image" id="id_profile_image" class="form-control" accept="image/*">
+        {% if user_form.profile_image.errors %}
+          <div class="text-danger small">{{ user_form.profile_image.errors.0 }}</div>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Image Preview Modal -->
+<div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-labelledby="imagePreviewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title" id="imagePreviewModalLabel">Preview Profile Image</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img id="preview-image" src="#" alt="Selected Profile Image" class="img-fluid rounded-circle shadow" style="max-height: 250px;">
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Change</button>
+        <button type="button" class="btn btn-primary" id="confirmImageBtn">Confirm & Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript (wrapped in DOMContentLoaded for safety) -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('profile-form');
+    const imageInput = document.getElementById('id_profile_image');
+    const previewModalEl = document.getElementById('imagePreviewModal');
+    const previewImg = document.getElementById('preview-image');
+    const confirmBtn = document.getElementById('confirmImageBtn');
+
+    let skipModal = false;
+    let previewModal = bootstrap.Modal.getOrCreateInstance(previewModalEl);
+
+    imageInput.addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          previewImg.src = evt.target.result;
+          previewModal.show();
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    confirmBtn.addEventListener('click', function () {
+      skipModal = true;
+      previewModal.hide();
+      form.submit();
+    });
+
+    form.addEventListener('submit', function (e) {
+      if (!skipModal && imageInput.files.length > 0) {
+        e.preventDefault();
+        previewModal.show();
+      }
+    });
+  });
+</script>
+{% endblock %}

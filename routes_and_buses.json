@@ -1,0 +1,66 @@
+{
+  "routes": [
+    {
+      "name": "Island Express",
+      "description": "Fast route between CMS and Lekki.",
+      "stops": "CMS, Falomo, Ikoyi, Lekki Phase 1, Lekki"
+    },
+    {
+      "name": "Mainland Shuttle",
+      "description": "Popular stops across mainland Lagos.",
+      "stops": "Ojota, Maryland, Ikeja, Oshodi, Yaba"
+    },
+    {
+      "name": "Epe Coastal Line",
+      "description": "A scenic route through coastal areas.",
+      "stops": "Ajah, Abraham Adesanya, Sangotedo, Awoyaya, Epe"
+    },
+    {
+      "name": "Ojodu to Yaba",
+      "description": "Link between the north and central Lagos.",
+      "stops": "Ojodu, Omole, Ogba, Obanikoro, Yaba"
+    },
+    {
+      "name": "Ikeja Circle",
+      "description": "Intra-city loop around Ikeja.",
+      "stops": "Allen, Computer Village, Secretariat, Alausa, Ikeja GRA"
+    },
+    {
+      "name": "Oshodi Fast Lane",
+      "description": "Direct line to Oshodi bus terminals.",
+      "stops": "Mile 2, Cele, Ilasa, Mushin, Oshodi"
+    },
+    {
+      "name": "Ikorodu Direct",
+      "description": "Express line from Berger to Ikorodu.",
+      "stops": "Berger, Arepo, Ogolonto, Agric, Ikorodu"
+    },
+    {
+      "name": "Apapa Commute",
+      "description": "Route connecting Apapa and FESTAC.",
+      "stops": "Apapa, Costain, Orile, Mile 2, FESTAC"
+    },
+    {
+      "name": "University Loop",
+      "description": "Campus shuttle for Unilag students.",
+      "stops": "Main Gate, Moremi, Faculty of Science, Sports Complex, New Hall"
+    },
+    {
+      "name": "Ajegunle Central",
+      "description": "Route for dense residential areas.",
+      "stops": "Boundary, Wilmer, Baale, Ajegunle Central, Orile"
+    }
+  ],
+  "buses": [
+    { "plate_number": "LAG-100AA", "capacity": 14, "route_name": "Island Express" },
+    { "plate_number": "LAG-101BB", "capacity": 16, "route_name": "Mainland Shuttle" },
+    { "plate_number": "LAG-102CC", "capacity": 14, "route_name": "Epe Coastal Line" },
+    { "plate_number": "LAG-103DD", "capacity": 18, "route_name": "Ojodu to Yaba" },
+    { "plate_number": "LAG-104EE", "capacity": 14, "route_name": "Ikeja Circle" },
+    { "plate_number": "LAG-105FF", "capacity": 15, "route_name": "Oshodi Fast Lane" },
+    { "plate_number": "LAG-106GG", "capacity": 14, "route_name": "Ikorodu Direct" },
+    { "plate_number": "LAG-107HH", "capacity": 16, "route_name": "Apapa Commute" },
+    { "plate_number": "LAG-108II", "capacity": 14, "route_name": "University Loop" },
+    { "plate_number": "LAG-109JJ", "capacity": 13, "route_name": "Ajegunle Central" }
+  ]
+}

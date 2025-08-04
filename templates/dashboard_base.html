@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Dashboard | TransitPass{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% load static %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{% static 'css/styles.css' %}" rel="stylesheet">
+  <link rel="shortcut icon" href="{% static 'images/fav.png' %}" type="image/x-icon">
+
+  <style>
+    body { overflow-x: hidden; }
+
+    .sidebar {
+      width: 250px;
+      background-color: #ffffff;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding: 1rem;
+      border-right: 1px solid #d0dce3;
+      z-index: 1000;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .sidebar.hide { transform: translateX(-100%); }
+
+    .sidebar .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .sidebar .nav a {
+      display: block;
+      padding: 0.5rem 0;
+      color: #2c3e50;
+      text-decoration: none;
+    }
+
+    .sidebar .nav a:hover {
+      color: #007b8f;
+    }
+
+    .main-content {
+      margin-left: 250px;
+      padding: 2rem;
+      transition: margin-left 0.3s ease-in-out;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      z-index: 1100;
+      color: #2c3e50;
+    }
+
+    @media (max-width: 767.98px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.show {
+        transform: translateX(0);
+      }
+
+      .sidebar .close-btn {
+        display: block;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 1.5rem;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+  <style>
+    .sidebar .nav a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  color: #2c3e50;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.sidebar .nav a:hover {
+  background-color: #eaf8fb;
+  color: #007b8f;
+  transform: translateX(4px);
+  box-shadow: inset 2px 0 0 #007b8f;
+}
+
+.sidebar .nav a:active {
+  transform: scale(0.98);
+}
+
+.sidebar .nav a:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 123, 143, 0.4);
+}
+
+.sidebar .nav-item + .nav-item {
+  margin-top: 4px;
+}
+.logout-link:hover {
+  background-color: rgba(220, 53, 69, 0.1);
+  color: #dc3545 !important;
+  border-radius: 8px;
+  transform: translateX(4px);
+  transition: all 0.3s ease;
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile Menu Toggle -->
+<div class="menu-toggle" id="menuToggle">&#9776;</div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <span class="close-btn" id="closeSidebar">&times;</span>
+  <h4 class="mb-4">
+    <a href="{% url 'home' %}" class="text-decoration-none text-dark d-flex align-items-center">
+      <i class="bi bi-bus-front me-2 text-primary"></i><strong>TransitPass</strong>
+    </a>
+  </h4>
+
+  <nav class="nav flex-column">
+    {% if request.user.is_superuser %}
+    <small class="text-muted text-uppercase mb-2">Admin Panel</small>
+    <li class="nav-item">
+      <a href="{% url 'admin_dashboard' %}" class="nav-link">
+        <i class="bi bi-bar-chart-fill me-2"></i>Dashboard
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'create_travel_update' %}">
+        <i class="bi bi-plus-circle me-1"></i> Create Travel Update
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="{% url 'routes_manage' %}" class="nav-link">
+        <i class="bi bi-geo-alt me-2"></i>Manage Routes
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="{% url 'buses_manage' %}" class="nav-link">
+        <i class="bi bi-bus-front me-2"></i>Manage Buses
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="{% url 'agbero_reports_admin' %}" class="nav-link">
+        <i class="bi bi-exclamation-octagon me-2"></i>Agbero Reports
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="{% url 'driver_verifications' %}" class="nav-link">
+        <i class="bi bi-person-check me-2"></i>Driver Verifications
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="{% url 'update_profile' %}" class="nav-link">
+        <i class="bi bi-person me-2"></i>Update Profile
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="/admin/" target="_blank" class="nav-link">
+        <i class="bi bi-gear-wide-connected me-2"></i>Django Admin
+      </a>
+    </li>
+    <hr>
+
+    {% elif request.user.role == 'driver' %}
+      <small class="text-muted text-uppercase mb-2">Driver Dashboard</small>
+
+      {% if license_verified %}
+        <li class="nav-item"><a href="{% url 'driver_dashboard' %}" class="nav-link"><i class="bi bi-speedometer2 me-2"></i>My Dashboard</a></li>
+        <li class="nav-item"><a href="{% url 'validate_pass' %}" class="nav-link"><i class="bi bi-upc-scan me-2"></i>Validate Pass</a></li>
+        <li class="nav-item"><a href="{% url 'assigned_route' %}" class="nav-link"><i class="bi bi-upc-scan me-2"></i>Assigned Route</a></li>
+        <li class="nav-item"><a href="{% url 'agbero_map_driver' %}" class="nav-link"><i class="bi bi-map me-2"></i>View Danger Zones</a></li>
+        <li class="nav-item"><a href="{% url 'driver_report_agbero' %}" class="nav-link"><i class="bi bi-flag me-2"></i>Report Agbero</a></li>
+
+      {% else %}
+        <li class="nav-item"><span class="nav-link disabled text-muted"><i class="bi bi-speedometer2 me-2"></i>My Dashboard (Verify License)</span></li>
+        <li class="nav-item"><span class="nav-link disabled text-muted"><i class="bi bi-upc-scan me-2"></i>Validate Pass (Verify License)</span></li>
+        <li class="nav-item"><span class="nav-link disabled text-muted"><i class="bi bi-upc-scan me-2"></i>Assigned Route (Verify License)</span></li>
+        <li class="nav-item"><span class="nav-link disabled text-muted"><i class="bi bi-map me-2"></i>Danger Zones (Verify License)</span></li>
+      {% endif %}
+
+      <li class="nav-item"><a href="{% url 'update_profile' %}" class="nav-link"><i class="bi bi-person me-2"></i>Update Profile</a></li>
+
+      <hr>
+    {% else %}
+      <small class="text-muted text-uppercase mb-2">Passenger Dashboard</small>
+      <li class="nav-item"><a href="{% url 'passenger_dashboard' %}" class="nav-link"><i class="bi bi-house-door me-2"></i>My Dashboard</a></li>
+      <li class="nav-item"><a href="{% url 'purchase_pass' %}" class="nav-link"><i class="bi bi-ticket-perforated me-2"></i>Buy Pass</a></li>
+      <li class="nav-item"><a href="{% url 'my_passes' %}" class="nav-link"><i class="bi bi-receipt me-2"></i>My Passes</a></li>
+      <li class="nav-item"><a href="{% url 'agbero_map_view' %}" class="nav-link"><i class="bi bi-map me-2"></i>View Danger Zones</a></li>
+      <li class="nav-item"><a href="{% url 'report_agbero' %}" class="nav-link"><i class="bi bi-flag me-2"></i>Report Agbero</a></li>
+      <li class="nav-item"><a href="{% url 'routes_list' %}" class="nav-link"><i class="bi bi-upc-scan me-2"></i>Available Routes</a></li>
+      <li class="nav-item"><a href="{% url 'update_profile' %}" class="nav-link"><i class="bi bi-person me-2"></i>Update Profile</a></li>
+      <hr>
+    {% endif %}
+    <li class="nav-item">
+      <a href="{% url 'notification_list' %}" class="nav-link d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-bell me-2"></i>Notifications</span>
+        <span class="badge bg-danger rounded-pill" id="notifCount" style="display: none;">0</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'travel_update_list' %}">
+        <i class="bi bi-map-fill me-1"></i> Travel Updates
+      </a>
+    </li>
+    <li class="nav-item mb-5">
+      <a href="{% url 'logout' %}" class="nav-link logout-link text-danger">
+        <i class="bi bi-box-arrow-right me-2"></i>Logout
+      </a>
+    </li>
+
+  </nav>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content" id="mainContent">
+  {% if messages %}
+    <div class="position-fixed top-0 start-50 translate-middle-x mt-3" style="z-index: 1055; width: auto;">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show text-center shadow" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<!-- JS -->
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const menuToggle = document.getElementById('menuToggle');
+  const closeSidebar = document.getElementById('closeSidebar');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.add('show');
+    menuToggle.style.display = 'none';
+  });
+
+  closeSidebar.addEventListener('click', () => {
+    sidebar.classList.remove('show');
+    menuToggle.style.display = 'block';
+  });
+</script>
+
+<script>
+  setTimeout(function () {
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(function (alert) {
+      let bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
+      bsAlert.close();
+    });
+  }, 7000);
+</script>
+<script>
+  function fetchUnreadNotificationCount() {
+    fetch("{% url 'notification_unread_count' %}")
+      .then(response => response.json())
+      .then(data => {
+        const badge = document.getElementById("notifCount");
+        if (data.unread_count > 0) {
+          badge.style.display = "inline-block";
+          badge.textContent = data.unread_count;
+        } else {
+          badge.style.display = "none";
+        }
+      })
+      .catch(error => console.error('Error fetching notifications:', error));
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    fetchUnreadNotificationCount();
+    setInterval(fetchUnreadNotificationCount, 60000); // Update every 60 seconds
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

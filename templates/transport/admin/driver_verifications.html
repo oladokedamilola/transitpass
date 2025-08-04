@@ -1,0 +1,46 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h3 class="text-primary mb-4">Driver Verifications</h3>
+
+  {% if drivers %}
+  <table class="table table-bordered table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Identity Verified</th>
+        <th>License Verified</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for driver in drivers %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ driver.username }}</td>
+        <td>{{ driver.email }}</td>
+        <td>
+          {% if driver.identity_verified %}
+            <span class="badge bg-success">Yes</span>
+          {% else %}
+            <span class="badge bg-secondary">No</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if driver.license_verified %}
+            <span class="badge bg-success">Verified</span>
+          {% else %}
+            <span class="badge bg-warning text-dark">Not Verified</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <div class="alert alert-info">No drivers have registered yet.</div>
+  {% endif %}
+</div>
+{% endblock %}
