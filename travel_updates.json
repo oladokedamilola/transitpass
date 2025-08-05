@@ -1,0 +1,52 @@
+[
+    {
+        "title": "Fuel Scarcity in Northern Terminals",
+        "description": "Due to ongoing fuel shortages in northern depots, long-haul trips to and from the north may experience delays. Please plan accordingly and ensure vehicles are fully fueled before departure.",
+        "image": "fuel_scarcity.jpeg"
+    },
+    {
+        "title": "Rainy Season Advisory",
+        "description": "The rainy season has begun across most southern states. We advise travelers to check weather forecasts, drive cautiously, and avoid flooded roads.",
+        "image": "rainy_season.jpeg"
+    },
+    {
+        "title": "Suspension of Inter-State Movement by NURTW",
+        "description": "The National Union of Road Transport Workers has temporarily suspended interstate travel from select parks in Lagos due to internal disputes. Alternative terminals are operating normally.",
+        "image": "nurtw_suspension.jpeg"
+    },
+    {
+        "title": "New Safety Regulations for Night Travel",
+        "description": "Federal road safety has introduced stricter enforcement of lighting and tire checks for night journeys. All operators must comply to avoid penalties.",
+        "image": "night_safety.jepg"
+    },
+    {
+        "title": "Road Closure Along Abuja-Kaduna Expressway",
+        "description": "A section of the Abuja-Kaduna expressway will be closed for repairs between August 10–14. Travelers should consider alternative routes or travel before/after the closure dates.",
+        "image": "abuja_kaduna_closure.jepg"
+    },
+    {
+        "title": "Driver Verification Update",
+        "description": "A new driver verification initiative has been launched. All commercial drivers must update their ID and NIN records with the park admin before August 31.",
+        "image": "driver_verification.jpg"
+    },
+    {
+        "title": "Free Health Checks for Drivers",
+        "description": "In collaboration with a local clinic, free medical check-ups for commercial drivers will be available at designated motor parks from August 5–10.",
+        "image": "health_check.jpg"
+    },
+    {
+        "title": "Public Holiday Travel Notice",
+        "description": "With the upcoming public holidays, we expect increased traffic volume. Please book early and arrive at terminals 1 hour before departure time.",
+        "image": "holiday_travel.jpg"
+    },
+    {
+        "title": "New Route Opened: Ibadan to Onitsha",
+        "description": "We’ve opened a new direct route from Ibadan to Onitsha with departures twice daily. Introductory fares are discounted for the first 2 weeks.",
+        "image": "ibadan_onitsha.jpg"
+    },
+    {
+        "title": "Beware of Unauthorized Ticket Sellers",
+        "description": "Travelers are warned against purchasing tickets from touts. Only buy tickets at verified counters or via the official platform to avoid scams.",
+        "image": "ticket_scam.jpg"
+    }
+]

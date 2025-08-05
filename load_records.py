@@ -1,6 +1,7 @@
 import os
 import django
 import json
+import shutil
 from datetime import datetime
 
 # Django setup
@@ -8,7 +9,7 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "bus_pass_system.settings")
 django.setup()
 
 from accounts.models import IdentityRecord, LicenseRecord
-from transport.models import Route, Bus
+from transport.models import Route, Bus, TravelUpdate
 from django.contrib.auth import get_user_model
 
 User = get_user_model()
@@ -131,7 +132,7 @@ def import_routes_and_buses(json_file_path):
         except Exception as e:
             print(colored(f"❌ Error adding route {route_data.get('name')}: {e}", "red"))
 
-    # Import buses (driver will be NULL)
+    # Import buses
     for bus_data in data.get("buses", []):
         try:
             route = Route.objects.get(name=bus_data["route_name"])
@@ -156,9 +157,64 @@ def import_routes_and_buses(json_file_path):
     print(f" - Buses processed: {total_buses}")
 
 
+def import_travel_updates(json_file_path):
+    print(colored("\n📰 Importing Travel Updates...", "cyan"))
+    total, created_count, skipped = 0, 0, 0
+
+    try:
+        with open(json_file_path, "r", encoding="utf-8") as f:
+            updates = json.load(f)
+    except Exception as e:
+        print(colored(f"❌ Failed to load travel updates JSON file: {e}", "red"))
+        return
+
+    # Paths
+    static_images_path = os.path.join(os.getcwd(), "static", "images")
+    media_upload_path = os.path.join(os.getcwd(), "media", "travel_updates")
+    os.makedirs(media_upload_path, exist_ok=True)
+
+    # Admin user
+    admin_user = User.objects.filter(role='admin').first()
+    if not admin_user:
+        print(colored("❌ No admin user found. Cannot assign created_by.", "red"))
+        return
+
+    for data in updates:
+        total += 1
+        if TravelUpdate.objects.filter(title=data["title"]).exists():
+            print(colored(f"⏭️ Skipped (exists): {data['title']}", "yellow"))
+            skipped += 1
+            continue
+
+        image_filename = data.get("image")
+        image_relative_path = None
+        if image_filename:
+            static_image_path = os.path.join(static_images_path, image_filename)
+            if os.path.exists(static_image_path):
+                shutil.copy(static_image_path, os.path.join(media_upload_path, image_filename))
+                image_relative_path = f"travel_updates/{image_filename}"
+            else:
+                print(colored(f"⚠️ Image not found: {image_filename}", "magenta"))
+
+        TravelUpdate.objects.create(
+            title=data["title"],
+            description=data["description"],
+            image=image_relative_path,
+            created_by=admin_user
+        )
+        print(colored(f"✅ Created: {data['title']}", "green"))
+        created_count += 1
+
+    print(colored("\n📊 Travel Updates Summary", "blue"))
+    print(f" - Total processed: {total}")
+    print(colored(f" - Created: {created_count}", "green"))
+    print(colored(f" - Skipped: {skipped}", "yellow"))
+
+
 if __name__ == "__main__":
     print(colored("🚀 Starting import process...\n", "cyan", attrs=["bold"]))
     import_identity_records("identity_records.json")
     import_license_records("license.json")
     import_routes_and_buses("routes_and_buses.json")
+    import_travel_updates("travel_updates.json")
     print(colored("\n✅ Import process completed.\n", "cyan", attrs=["bold"]))
